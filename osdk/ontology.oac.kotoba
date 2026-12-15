@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1222
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityadvertisingprmanagement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1222")
+  (:iri-base "https://itonami.cloud/ns/community-advertising-pr-management#")
+
+  (class :community-advertising-pr-management/AdvertisingCampaign
+    (:extends [:kotoba/Resource])
+    (:implements [:community-advertising-pr-management/DomainGovernedArtifact])
+    (:primary-key :community-advertising-pr-management/entityId)
+    (:required [:community-advertising-pr-management/entityId :community-advertising-pr-management/campaignName :community-advertising-pr-management/budgetYen :community-advertising-pr-management/isActive :community-advertising-pr-management/launchDate])
+    (:invariant "Every claim in copy must be a member of the registered substantiation set (subset check).")
+    (:meaning "Intake and advisory phase actor in the langgraph StateGraph"))
+
+  (class :community-advertising-pr-management/SubstantiationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-advertising-pr-management/DomainGovernedArtifact])
+    (:primary-key :community-advertising-pr-management/entityId)
+    (:required [:community-advertising-pr-management/entityId :community-advertising-pr-management/claimText :community-advertising-pr-management/evidenceSource :community-advertising-pr-management/isVerified :community-advertising-pr-management/verifiedAt])
+    (:invariant "No campaign may proceed to commit without a governance decision with isApproved=true.")
+    (:meaning "Governance and decision phase actor enforcing fair-dealing and transparency"))
+
+  (class :community-advertising-pr-management/PublicRelationsBrief
+    (:extends [:kotoba/Resource])
+    (:implements [:community-advertising-pr-management/DomainGovernedArtifact])
+    (:primary-key :community-advertising-pr-management/entityId)
+    (:required [:community-advertising-pr-management/entityId :community-advertising-pr-management/briefTitle :community-advertising-pr-management/targetAudience :community-advertising-pr-management/channelCount :community-advertising-pr-management/issuedAt])
+    (:invariant "Advertising is the citation of registered evidence, not creative writing; another entity's evidence is never accepted.")
+    (:meaning "Deterministic invariant checker for claim-to-evidence mapping"))
+
+  (class :community-advertising-pr-management/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-advertising-pr-management/DomainGovernedArtifact])
+    (:primary-key :community-advertising-pr-management/entityId)
+    (:required [:community-advertising-pr-management/entityId :community-advertising-pr-management/decisionOutcome :community-advertising-pr-management/rationale :community-advertising-pr-management/isApproved :community-advertising-pr-management/decidedAt])
+    (:invariant "All community engagements must record participantCount >= 0 and isLocalJobs status accurately.")
+    (:meaning "Social-impact invariant enforcer for transparent communication and fair dealing"))
+
+  (class :community-advertising-pr-management/CommunityEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:community-advertising-pr-management/DomainGovernedArtifact])
+    (:primary-key :community-advertising-pr-management/entityId)
+    (:required [:community-advertising-pr-management/entityId :community-advertising-pr-management/engagementName :community-advertising-pr-management/participantCount :community-advertising-pr-management/isLocalJobs :community-advertising-pr-management/startedAt])
+    (:invariant "Once isImmutable=true, no subsequent mutation of the AuditLedgerEntry is permitted.")
+    (:meaning "Ensures immutability of audit trail entries"))
+
+  (class :community-advertising-pr-management/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-advertising-pr-management/DomainGovernedArtifact])
+    (:primary-key :community-advertising-pr-management/entityId)
+    (:required [:community-advertising-pr-management/entityId :community-advertising-pr-management/pipelinePhase :community-advertising-pr-management/actorId :community-advertising-pr-management/isImmutable :community-advertising-pr-management/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing state transitions in the governance pipeline."))
+
+  (relation :community-advertising-pr-management/campaignSubstantiations
+    (:from :community-advertising-pr-management/AdvertisingCampaign)
+    (:to :community-advertising-pr-management/SubstantiationRecord)
+    (:foreign-key :community-advertising-pr-management/entityId))
+
+  (relation :community-advertising-pr-management/campaignBriefs
+    (:from :community-advertising-pr-management/AdvertisingCampaign)
+    (:to :community-advertising-pr-management/PublicRelationsBrief)
+    (:foreign-key :community-advertising-pr-management/entityId))
+
+  (relation :community-advertising-pr-management/briefEngagements
+    (:from :community-advertising-pr-management/PublicRelationsBrief)
+    (:to :community-advertising-pr-management/CommunityEngagement)
+    (:foreign-key :community-advertising-pr-management/entityId))
+
+  (relation :community-advertising-pr-management/decisionAuditTrail
+    (:from :community-advertising-pr-management/GovernanceDecision)
+    (:to :community-advertising-pr-management/AuditLedgerEntry)
+    (:foreign-key :community-advertising-pr-management/entityId))
+
+  (relation :community-advertising-pr-management/engagementCampaigns
+    (:from :community-advertising-pr-management/CommunityEngagement)
+    (:to :community-advertising-pr-management/AdvertisingCampaign)
+    (:foreign-key :community-advertising-pr-management/entityId))
+
+  (action :community-advertising-pr-management/register-substantiation
+    (:target :community-advertising-pr-management/SubstantiationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new evidence item into the substantiation set for claim-substantiation checks."))
+
+  (action :community-advertising-pr-management/launch-campaign
+    (:target :community-advertising-pr-management/AdvertisingCampaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition an advertising campaign from draft to active status."))
+
+  (action :community-advertising-pr-management/approve-governance-decision
+    (:target :community-advertising-pr-management/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grant human approval to a governance decision pending in the decide phase."))
+
+  (action :community-advertising-pr-management/open-community-engagement
+    (:target :community-advertising-pr-management/CommunityEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and activate a new local community engagement activity."))
+
+  (action :community-advertising-pr-management/seal-audit-entry
+    (:target :community-advertising-pr-management/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an audit ledger entry as immutable and append-only."))
+
+)
