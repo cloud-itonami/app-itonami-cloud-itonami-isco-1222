@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-1222" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-122-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityadvertisingprmanagement" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco1222" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco1222" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO-08 1222: Advertising & PR Management" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for community-level advertising and public relations management governed by claim-substantiation and fair-dealing invariants per ISCO-08 occupation 1222." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-advertising-pr-management-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-1222 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-1222: cloud-itonami-isco-1222" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco1222ToRepositoryAnchor",
+    "fromObject": "Isco1222SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco1222ToCanonicalParent",
+    "fromObject": "Isco1222SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-1222-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AdvertisingCampaign": "entityId",
-  "SubstantiationRecord": "entityId",
-  "PublicRelationsBrief": "entityId",
-  "GovernanceDecision": "entityId",
-  "CommunityEngagement": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isco1222SchemeEntry": "schemeEntryId",
+  "Isco1222ConceptNode": "conceptNodeId",
+  "Isco1222CrosswalkEdge": "crosswalkEdgeId",
+  "Isco1222Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-substantiation": {
-    "objectType": "SubstantiationRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco1222SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "launch-campaign": {
-    "objectType": "AdvertisingCampaign",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco1222ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-governance-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "entityId"
-  },
-  "open-community-engagement": {
-    "objectType": "CommunityEngagement",
-    "primaryKey": "entityId"
-  },
-  "seal-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco1222CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

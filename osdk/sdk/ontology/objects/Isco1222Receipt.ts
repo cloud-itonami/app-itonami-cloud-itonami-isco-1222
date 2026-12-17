@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvertisingCampaign } from './AdvertisingCampaign.js';
+import type { Isco1222SchemeEntry } from './Isco1222SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SubstantiationRecord {
+export namespace Isco1222Receipt {
   export type PropertyKeys =
-    | 'claimText'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'evidenceSource'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly campaigns: $SingleLinkAccessor<AdvertisingCampaign>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1222SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimText'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimText: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,18 +58,6 @@ export namespace SubstantiationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceSource'
-     */
-    readonly evidenceSource: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,9 +70,39 @@ export namespace SubstantiationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptId'
+     */
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace SubstantiationRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SubstantiationRecord, SubstantiationRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1222Receipt, Isco1222Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SubstantiationRecord.Props = keyof SubstantiationRecord.Props,
-  > = $Osdk.Instance<SubstantiationRecord, OPTIONS, K>;
+    K extends keyof Isco1222Receipt.Props = keyof Isco1222Receipt.Props,
+  > = $Osdk.Instance<Isco1222Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SubstantiationRecord.Props = keyof SubstantiationRecord.Props,
+    K extends keyof Isco1222Receipt.Props = keyof Isco1222Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SubstantiationRecord extends $ObjectTypeDefinition {
+export interface Isco1222Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SubstantiationRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1222Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SubstantiationRecord.ObjectSet;
-    props: SubstantiationRecord.Props;
-    linksType: SubstantiationRecord.Links;
-    strictProps: SubstantiationRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SubstantiationRecord';
-    description: 'A registered evidence item that may be cited in advertising copy.';
-    displayName: 'Substantiation Record';
+    objectSet: Isco1222Receipt.ObjectSet;
+    props: Isco1222Receipt.Props;
+    linksType: Isco1222Receipt.Links;
+    strictProps: Isco1222Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1222Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1222.';
+    displayName: 'ISCO-1222 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface SubstantiationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaigns: $ObjectMetadata.Link<AdvertisingCampaign, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1222SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimText'
+       *   display name: 'CanonicalTargetId'
        */
-      claimText: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,18 +193,6 @@ export interface SubstantiationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceSource'
-       */
-      evidenceSource: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,9 +205,39 @@ export interface SubstantiationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptId'
+       */
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface SubstantiationRecord extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SubstantiationRecord';
+    rid: 'ri.Isco1222Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SubstantiationRecord = {
+export const Isco1222Receipt = {
   type: 'object',
-  apiName: 'SubstantiationRecord',
+  apiName: 'Isco1222Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SubstantiationRecord',
+    rid: 'ri.Isco1222Receipt',
   },
-} satisfies SubstantiationRecord & { internalDoNotUseMetadata: { rid: string } } as SubstantiationRecord;
+} satisfies Isco1222Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1222Receipt;
